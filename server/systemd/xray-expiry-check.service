@@ -1,0 +1,8 @@
+[Unit]
+Description=Check and enforce Xray user expiration
+After=xray@main.service time-sync.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/xray-expiry-ctl.py check
+UMask=0077

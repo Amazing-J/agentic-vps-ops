@@ -1,0 +1,2 @@
+vless://00000000-0000-4000-8000-000000000001@[2001:db8:abcd::10]:443?encryption=none&security=reality&sni=www.cisco.com&fp=chrome&pbk=REPLACE_WITH_REALITY_PUBLIC_KEY&sid=0123456789abcdef&flow=xtls-rprx-vision&type=tcp#VPS-IPv6-Primary
+vless://00000000-0000-4000-8000-000000000001@203.0.113.10:443?encryption=none&security=reality&sni=www.cisco.com&fp=chrome&pbk=REPLACE_WITH_REALITY_PUBLIC_KEY&sid=0123456789abcdef&flow=xtls-rprx-vision&type=tcp#VPS-IPv4-Fallback

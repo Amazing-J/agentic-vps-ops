@@ -1,0 +1,15 @@
+[Unit]
+Description=Save VPS statistics before an orderly Xray stop
+After=xray@main.service vnstat.service xray-stats-collect.service
+PartOf=xray@main.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+ExecStop=/usr/local/sbin/xray-stats-collect.py --final
+TimeoutStopSec=25s
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

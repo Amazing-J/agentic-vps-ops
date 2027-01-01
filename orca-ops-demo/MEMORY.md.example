@@ -1,0 +1,7 @@
+# VPS Steward memory
+
+- YYYY-MM-DD — SSH alias `vps` is reserved for the authorized host. Recheck the host identity before first use.
+- YYYY-MM-DD — The active instance is `xray@main.service`. Validate against the service manager before any operation.
+- YYYY-MM-DD — Report times in Asia/Shanghai. Billing boundaries use UTC. Read the current quota from the collector.
+- YYYY-MM-DD — Only `owner` may reach the dashboard through the tunnel. Member labels are pseudonyms.
+- YYYY-MM-DD — The runbook is in `memory/server-topology.md`. Scheduled work may report but cannot mutate state.

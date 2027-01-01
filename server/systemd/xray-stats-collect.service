@@ -1,0 +1,7 @@
+[Unit]
+Description=Collect Xray per-user traffic stats
+After=xray@main.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/xray-stats-collect.py

@@ -1,0 +1,52 @@
+[Unit]
+Description=VPS read-only status dashboard
+After=network.target
+RequiresMountsFor=/var/lib/vps-status
+StartLimitIntervalSec=60
+StartLimitBurst=4
+
+[Service]
+Type=simple
+User=vps-web
+Group=vps-web
+ExecStartPre=/usr/bin/python3 -I -B -S -X utf8 /usr/local/sbin/vps-status-web.py --check-sandbox
+ExecStart=/usr/bin/python3 -I -B -S -X utf8 /usr/local/sbin/vps-status-web.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+PrivateMounts=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+TemporaryFileSystem=/etc:ro /var:ro /usr/local:ro /opt:ro /tmp:ro /srv:ro
+BindReadOnlyPaths=/usr/local/sbin/vps-status-web.py /var/lib/vps-status -/etc/vps-ops/config.json
+InaccessiblePaths=-/media -/mnt -/run
+RestrictAddressFamilies=AF_INET
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=~connect io_uring_setup io_uring_enter io_uring_register @mount @raw-io @reboot @swap @debug
+SystemCallErrorNumber=EPERM
+LimitCORE=0
+LimitNOFILE=128
+TasksMax=32
+MemoryMax=96M
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

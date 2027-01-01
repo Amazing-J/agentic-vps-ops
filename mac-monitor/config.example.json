@@ -1,0 +1,27 @@
+{
+  "bundleIdentifier": "com.example.vpsmonitor",
+  "shortLabel": "VPS",
+  "serverTitle": "VPS Edge Server",
+  "serverSubtitle": "Dual-Stack VLESS-REALITY",
+  "sshHostAlias": "vps",
+  "remoteStatsCommand": "/usr/local/sbin/xray-stats-collect.py --json",
+  "expectedExitIPs": [
+    "203.0.113.10",
+    "2001:db8:abcd::10"
+  ],
+  "localHTTPProxy": "http://127.0.0.1:8888",
+  "clashSocketPath": "/var/run/clash-verge-service/users/{uid}/verge-mihomo.sock",
+  "selectorGroup": "PROXY",
+  "failoverGroup": "⚡ VPS 自动主备",
+  "primaryNode": "VPS-IPv6-Primary",
+  "secondaryNode": "VPS-IPv4-Fallback",
+  "primaryLineLabel": "IPv6-Primary",
+  "secondaryLineLabel": "IPv4-Fallback",
+  "directProbeURLs": [
+    "https://223.5.5.5/",
+    "https://1.12.12.12/"
+  ],
+  "defaultQuotaGiB": 1000.0,
+  "billingResetDay": null,
+  "resetTimezoneLabel": "08:00 · 北京"
+}

@@ -1,0 +1,46 @@
+{
+  "server_title": "US-West Edge Server",
+  "server_subtitle": "Dual-Stack VLESS-REALITY · CN2 GIA / CMIN2",
+  "interface": "eth0",
+  "server_timezone": "America/Los_Angeles",
+  "display_timezone": "Asia/Shanghai",
+  "billing": {
+    "quota_gib": 1000,
+    "reset_day_utc": 18,
+    "alert_tiers_gib": [700, 850, 950],
+    "initial_cycle_start": null,
+    "initial_baseline_rx_bytes": 0,
+    "initial_baseline_tx_bytes": 0,
+    "known_historical_gaps": []
+  },
+  "xray": {
+    "unit": "xray@main.service",
+    "config_path": "/usr/local/etc/xray/main.json",
+    "binary_path": "/usr/local/bin/xray",
+    "api_addr": "127.0.0.1:10085",
+    "group": "xray",
+    "owner_id": "owner",
+    "warn_days": 3
+  },
+  "paths": {
+    "stats_dir": "/var/lib/xray-stats",
+    "run_dir": "/run/xray-stats-collect",
+    "public_dir": "/var/lib/vps-status",
+    "public_snapshot": "/var/lib/vps-status/status.json",
+    "expiry_dir": "/etc/xray-users",
+    "keys_dir": "/root/vps-keys",
+    "stats_bin": "/usr/local/sbin/xray-stats-collect.py",
+    "web_group": "vps-web"
+  },
+  "dashboard": {
+    "host": "127.0.0.1",
+    "port": 18080,
+    "allowed_hosts": ["status.1-1-1-1.sslip.io", "vps.status"]
+  },
+  "members": [
+    {"id": "owner",   "member_id": 1, "label": "Owner"},
+    {"id": "alice",   "member_id": 2, "label": "Alice"},
+    {"id": "bob",     "member_id": 3, "label": "Bob"},
+    {"id": "charlie", "member_id": 4, "label": "Charlie"}
+  ]
+}

@@ -1,0 +1,93 @@
+# Private copy only. Replace both addresses, UUIDs, SNI, public keys and short IDs.
+# The placeholder key is deliberately unusable. Use a recent Mihomo core.
+mixed-port: 8888
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: true
+
+tun:
+  enable: true
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  route-exclude-address:
+    - "100.64.0.0/10"
+    - "fd7a:115c:a1e0::/48"
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+    - "+.ts.net"
+    - "+.local"
+    - "+.lan"
+  nameserver-policy:
+    "+.ts.net": ["100.100.100.100"]
+    "+.local": ["system"]
+    "+.lan": ["system"]
+  nameserver: ["223.5.5.5", "119.29.29.29"]
+  proxy-server-nameserver: ["223.5.5.5", "119.29.29.29"]
+
+proxies:
+  - name: VPS-IPv6-Primary
+    type: vless
+    server: "2001:db8:abcd::10"
+    port: 443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.cisco.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: "REPLACE_WITH_REALITY_PUBLIC_KEY"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true
+  - name: VPS-IPv4-Fallback
+    type: vless
+    server: "203.0.113.10"
+    port: 443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.cisco.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: "REPLACE_WITH_REALITY_PUBLIC_KEY"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: ["⚡ VPS 自动主备", VPS-IPv6-Primary, VPS-IPv4-Fallback]
+  - name: "⚡ VPS 自动主备"
+    type: fallback
+    proxies: [VPS-IPv6-Primary, VPS-IPv4-Fallback]
+    url: "https://www.gstatic.com/generate_204"
+    interval: 120
+    lazy: false
+
+rules:
+  # Preserve tailnet and LAN peer traffic before any general UDP policy.
+  - "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"
+  - "IP-CIDR6,fd7a:115c:a1e0::/48,DIRECT,no-resolve"
+  - "DOMAIN-SUFFIX,ts.net,DIRECT"
+  - "DOMAIN-SUFFIX,local,DIRECT"
+  - "DOMAIN-SUFFIX,lan,DIRECT"
+  - "GEOIP,private,DIRECT,no-resolve"
+  - "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT"
+  # Never send dashboard requests directly. The server checks the user.
+  - "DOMAIN,status.1-1-1-1.sslip.io,PROXY"
+  - "DOMAIN,vps.status,PROXY"
+  - "GEOSITE,cn,DIRECT"
+  - "GEOIP,CN,DIRECT"
+  - "MATCH,PROXY"

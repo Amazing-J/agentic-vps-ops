@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Xray user expiration check every 10 minutes
+
+[Timer]
+OnCalendar=*:0/10
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
